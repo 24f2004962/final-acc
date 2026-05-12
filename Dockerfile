@@ -14,7 +14,9 @@ RUN pnpm install --no-frozen-lockfile
 # Build the Vite web-admin
 RUN pnpm --filter @workspace/web-admin run build
 
+# Make startup script executable
+RUN chmod +x start.sh
+
 EXPOSE 8080
 
-# At runtime: push DB schema (needs DATABASE_URL), then start the API server
-CMD ["sh", "-c", "pnpm --filter @workspace/db run push && NODE_ENV=production node --import tsx/esm artifacts/api-server/src/index.ts"]
+CMD ["./start.sh"]
